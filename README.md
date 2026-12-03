@@ -174,7 +174,7 @@ on a private display and writes `docs/screenshots/`.
 
 ## shani-link
 The computer's phone line, phone and watch, as one user service on the session
-bus (`dev.shani.Link`). It is plumbing, not an assistant and not a settings app:
+bus (`dev.shani.Phone`). It is plumbing, not an assistant and not a settings app:
 the desktop shell shows it (call card, dialer, phone tile), Shani Chronoa drives
 it (its skills ask it to dial, read a text, check the watch), and any desktop -
 niri with shani-shell, GNOME, Plasma - gets the same line.
@@ -182,17 +182,17 @@ niri with shani-shell, GNOME, Plasma - gets the same line.
 ### What is here
 | Object | Interface | What |
 |---|---|---|
-| `/dev/shani/Link/Landline` | `dev.shani.Link.Landline` | The JioFiber landline through the router, like JioJoin: set up once with the texted code, then calls, keypad, mute, hold, swap, merge, history; `Event(kind, info_json)` for everything that happens on the line |
-| `/dev/shani/Link/Contacts` | `dev.shani.Link.Contacts` | The address book (yours, then the phone's): search it, and name a number |
-| `/dev/shani/Link/Calls` | `dev.shani.Link.Calls` | Every line at once (landline, phone, the computer's modem): the shared call history, and dial / answer / hang up / keypad on any line |
-| `/dev/shani/Link/Phone` | `dev.shani.Link.Phone` | The phone's internet over Bluetooth, USB or Wi-Fi (through NetworkManager); its notifications, line, Wi-Fi and temperatures over adb |
+| `/dev/shani/Phone/Landline` | `dev.shani.Phone.Landline` | The JioFiber landline through the router, like JioJoin: set up once with the texted code, then calls, keypad, mute, hold, swap, merge, history; `Event(kind, info_json)` for everything that happens on the line |
+| `/dev/shani/Phone/Contacts` | `dev.shani.Phone.Contacts` | The address book (yours, then the phone's): search it, and name a number |
+| `/dev/shani/Phone/Calls` | `dev.shani.Phone.Calls` | Every line at once (landline, phone, the computer's modem): the shared call history, and dial / answer / hang up / keypad on any line |
+| `/dev/shani/Phone/Phone` | `dev.shani.Phone.Phone` | The phone's internet over Bluetooth, USB or Wi-Fi (through NetworkManager); its notifications, line, Wi-Fi and temperatures over adb |
 
 #### Contacts, Calls and Phone, for the shell and Chronoa
 Records travel as JSON strings, as `Landline.Calls` already did. Errors are
-`dev.shani.Link.Error` with a sentence to show.
+`dev.shani.Phone.Error` with a sentence to show.
 
 ```
-dev.shani.Link.Contacts  (/dev/shani/Link/Contacts)
+dev.shani.Phone.Contacts  (/dev/shani/Phone/Contacts)
   Search(s query, i limit) -> s   [{uid, name, given, family, nickname, phones:[{type, number}],
                                      emails:[{type, address}], org, role, birthday, source, has_photo}]
                                   name, number (any formatting) or email; yours first, then the
@@ -200,7 +200,7 @@ dev.shani.Link.Contacts  (/dev/shani/Link/Contacts)
   Lookup(s number) -> s           the same record for whoever has that number, or {} - the one
                                   number-to-name lookup the app, the call card and the history use
 
-dev.shani.Link.Calls  (/dev/shani/Link/Calls)
+dev.shani.Phone.Calls  (/dev/shani/Phone/Calls)
   Lines() -> s                    [{id, name, ready}]: "landline", "phone", "modem" - only the
                                   ones this computer has
   Dial(s line, s number) -> s     line "" is the first ready one; returns what was dialled, in words
@@ -213,7 +213,7 @@ dev.shani.Link.Calls  (/dev/shani/Link/Calls)
   ClearCalls()
   signal CallLogged(s row_json)   each call as it is logged, on any line
 
-dev.shani.Link.Phone  (/dev/shani/Link/Phone)
+dev.shani.Phone.Phone  (/dev/shani/Phone/Phone)
   Tether(s address, b on) -> s    use the phone's internet over Bluetooth, or stop: finds or adds
                                   NetworkManager's `bluetooth`/`panu` connection for the phone
                                   ("<phone> internet") and brings it up or down. Returns what

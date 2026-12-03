@@ -72,7 +72,7 @@ def _stop_broadway() -> None:
 HAS_DISPLAY = _start_broadway()
 
 # Never the person's own buses: a page under test that asks the landline
-# service (dev.shani.Link) would otherwise D-Bus-activate the real one, and a
+# service (dev.shani.Phone) would otherwise D-Bus-activate the real one, and a
 # Bluetooth read would reach the real adapter. A test that wants a bus starts a
 # private one and names it (test_service.py, fake_bluez.py).
 _NOWHERE = os.path.join(os.environ.get("XDG_RUNTIME_DIR") or "/tmp", "shani-link-tests-no-bus")

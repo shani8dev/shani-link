@@ -2,7 +2,7 @@
 
 The service holds its own `Settings` in memory, so a switch written only to the
 file would not reach a running watcher until the service restarted. So a switch
-goes through the service (`dev.shani.Link.SetSetting`) when it answers, and
+goes through the service (`dev.shani.Phone.SetSetting`) when it answers, and
 straight to the file (`shani_link.settings.Settings`) when it does not - the
 service reads the file when it next starts.
 """
@@ -15,9 +15,9 @@ from shani_link import settings as _settings
 
 logger = logging.getLogger(__name__)
 
-BUS_NAME = "dev.shani.Link"
-PATH = "/dev/shani/Link"
-IFACE = "dev.shani.Link"
+BUS_NAME = "dev.shani.Phone"
+PATH = "/dev/shani/Phone"
+IFACE = "dev.shani.Phone"
 
 #: What each switch is called on the Background page, and what it does.
 #: Every key in `settings.KEYS` has a line here (tests/test_app_pages.py holds that).

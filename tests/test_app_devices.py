@@ -432,11 +432,12 @@ class TestBoundaries:
             )
 
     def test_the_only_phone_module_it_reaches_is_phone_py(self):
-        """`devices.ph` is `shani_link.phone`. If it were ever repointed at a
-        second module, this panel would be reading a different phone path from the
-        one the `phone` skill and trigger use - which is the thing this panel
+        """`devices.ph` is the phone engine: chrono-services' `phone.phone`, which
+        `shani_link.phone` is an alias of. If it were ever repointed at a second
+        module, this panel would be reading a different phone path from the one
+        the `phone` skill and trigger use - which is the thing this panel
         promises not to be."""
-        assert devices.ph.__name__ == "shani_link.phone"
+        assert devices.ph.__name__ == "phone.phone"
         assert devices.ph is real_phone
 
     def test_it_starts_no_thread_and_arms_no_timer(self, monkeypatch):

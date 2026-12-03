@@ -10,4 +10,4 @@ add a line to the plan's Status section when you finish something:
 
 - Its engines (`shani_link/*` outside `app/`) are a second copy of `shani-shell/bridge/phone`, which is the seed. Fix bugs there first, then port here, and say so in both commits. No new engine features here.
 - Never change the landline media engine's internals (`ua`, `media`, `video`).
-- Phase 2 merges the two copies into `shani-services-phone`; this repo keeps `app/` and becomes a client of the one device service.
+- Phase 2 merges the two copies into `dione-phone`; this repo keeps `app/` and becomes a client of the one device service.

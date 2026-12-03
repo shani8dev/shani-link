@@ -1,7 +1,7 @@
 """SIP accounts, as the app reaches them: a client of the service.
 
 The accounts themselves - registration, calls - run in shani-link's service
-(dev.shani.Link on the session bus, /dev/shani/Link/Calls), so they ring with
+(dev.shani.Phone on the session bus, /dev/shani/Phone/Calls), so they ring with
 every window closed, exactly like the landline (`app/line.py` is that pattern
 for the Jio line). Passwords never cross this bus: the service answers with
 accounts that have none, and takes new ones by JSON.
@@ -13,9 +13,9 @@ from __future__ import annotations
 
 import json
 
-BUS_NAME = "dev.shani.Link"
-PATH = "/dev/shani/Link/Calls"
-IFACE = "dev.shani.Link.Calls"
+BUS_NAME = "dev.shani.Phone"
+PATH = "/dev/shani/Phone/Calls"
+IFACE = "dev.shani.Phone.Calls"
 
 
 def _call(method: str, args=None, sig: str = "", timeout_ms: int = 10000):
@@ -27,7 +27,7 @@ def _call(method: str, args=None, sig: str = "", timeout_ms: int = 10000):
         reply = bus.call_sync(BUS_NAME, PATH, IFACE, method, params, None,
                               Gio.DBusCallFlags.NONE, timeout_ms, None)
     except GLib.Error as exc:
-        msg = exc.message.split(": ", 1)[-1] if "dev.shani.Link.Error" in exc.message else \
+        msg = exc.message.split(": ", 1)[-1] if "dev.shani.Phone.Error" in exc.message else \
             "The phone line service (shani-link) is not running."
         raise RuntimeError(msg) from None
     out = reply.unpack() if reply is not None else ()

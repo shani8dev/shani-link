@@ -352,8 +352,8 @@ stackswitcher button {
         try:
             from gi.repository import Gio
             bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
-            sid = bus.signal_subscribe("dev.shani.Link", "dev.shani.Link.Calls", "CallLogged",
-                                       "/dev/shani/Link/Calls", None, Gio.DBusSignalFlags.NONE,
+            sid = bus.signal_subscribe("dev.shani.Phone", "dev.shani.Phone.Calls", "CallLogged",
+                                       "/dev/shani/Phone/Calls", None, Gio.DBusSignalFlags.NONE,
                                        lambda *_a: self.load_history())
             self._call_log_unsub = lambda: bus.signal_unsubscribe(sid)
         except Exception:  # noqa: BLE001 - no bus: the history refreshes when the page does
