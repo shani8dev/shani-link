@@ -18,6 +18,9 @@ jobs:
       language: python
       apt-packages: python3-gi gir1.2-gtk-4.0 gir1.2-adw-1 libglib2.0-bin xvfb bluez
       system-site-packages: true
+      # the phone engines are chrono-services' since the December split;
+      # shani_link/_services.py finds them in a checkout beside this one
+      extra-repositories: '[{"repo": "shani8dev/chrono-services", "path": "../chrono-services"}]'
       test-command: PYTHONDONTWRITEBYTECODE=1 xvfb-run -a python3 -m pytest tests/ -q -p no:cacheprovider
     needs: lint
   security:
