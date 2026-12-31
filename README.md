@@ -58,7 +58,7 @@ finds, and every page says plainly what it needs when something is missing.
 | Phone link (one clipboard) | The KDE Connect app on the phone, paired; turn on "Share the clipboard with your phone" (Background, off by default). Copy on one, paste on the other; what a password manager marks secret is never sent, and the shell's clipboard history says what came from the phone |
 | This screen on your phone | USB debugging - on a cable or over Wi-Fi - or the phone's Bluetooth tethering; GStreamer on this computer |
 | Phone internet over the cable | A USB cable with USB debugging on: the phone's RNDIS network through NetworkManager |
-| Touch on the phone | `/dev/uinput` (the `input` group; ShaniOS ships `80-uinput.rules`) and the same GStreamer |
+| Touch on the phone | `/dev/uinput` (the `input` group; Shani OS ships `80-uinput.rules`) and the same GStreamer |
 | Sound on the phone | PipeWire and a default audio sink (`pw-metadata`) |
 | Microphone from the phone | `snd-aloop` (in-tree; load with `index=7`) and a cable (a secure context) |
 | FM radio | An RTL-SDR USB stick (RTL2832U) and `rtl_fm` (rtl-sdr) to listen live, played through PipeWire (`pw-play`); recordings play without the stick |
@@ -266,7 +266,7 @@ opens Connect a device; `--dial[=URI]` puts a `tel:` link or a number on the dia
 pad (never dialled until Call is pressed; `dev.shani.Link.Dial.desktop` makes the
 app the `tel:` handler); `--message[=NUMBER]` opens Messages addressed to it.
 
-The Phone page also does what GNOME Calls and GNOME Contacts did, so ShaniOS
+The Phone page also does what GNOME Calls and GNOME Contacts did, so Shani OS
 ships neither:
 - **Contacts**: your own address book - vCard 4.0 files in
   `$XDG_DATA_HOME/shani-link/contacts/`, one per contact, written atomically -
@@ -316,7 +316,7 @@ patch Niri or load a display driver. VKMS is an in-tree Linux driver, not
 inherently a DKMS dependency; using it is outside this software-only route.
 
 Touch and typing are the half that is here: `/dev/uinput`, the `input` group, a
-type-B touchscreen (ShaniOS ships `80-uinput.rules`), a pen and a keyboard. The
+type-B touchscreen (Shani OS ships `80-uinput.rules`), a pen and a keyboard. The
 page sends fingers and keys over a WebSocket when it can open one - no HTTP round
 trip per frame — and over POST when it cannot. A
 window with `block-out-from "screencast"` is black on the phone. **Sound** is
